@@ -1,0 +1,47 @@
+node_modules/
+dist/
+dist-ssr/
+.output/
+.cache/
+.wrangler/
+.tanstack/
+.nitro/
+.vinxi/
+*.local
+__unconfig*
+todos.json
+
+# Secrets never ship (the source archive is public)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Setup state older versions of the whop-dropship skill wrote (keys, ids,
+# images). Today's skill writes none; kept ignored so a leftover never ships.
+/dropship/
+# The store's own fulfillment code always ships, even under a folder that
+# ignores every `dropship/` (the root rule above is only for setup state)
+!/src/dropship/
+
+# Claude Code per-machine files
+.claude/settings.local.json
+.claude/*.local.*
+CLAUDE.local.md
+
+# Stray key files
+*.pem
+*.key
+*key*.txt
+
+.DS_Store
+
+# The CLI's link to one app; deploy with --app or let `whop apps pull` write it
+whop.app.json
+
+# Ids `bun run import` must never write into (this folder's own list)
+.import-deny.local
+
+# Local preview config (never ship)
+.claude/launch.json

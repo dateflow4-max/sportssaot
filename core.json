@@ -1,0 +1,721 @@
+{
+	"name": "whop-dropship-store",
+	"version": "0.2.0",
+	"about": "The store's core: fulfillment, the selling gate, tracking, the owner hub and the agent files. scripts/guard.mjs runs first on every build and fails it if any of these is missing, a core file lost its marked code, or a marked edit is gone. Restyle in src/custom instead (AGENTS.md).",
+	"protected": [
+		"AGENTS.md",
+		"CLAUDE.md",
+		"GEMINI.md",
+		"SUPPLIERS.md",
+		"core.json",
+		"scripts/guard.mjs",
+		"scripts/dev.mjs",
+		"scripts/import.ts",
+		"scripts/whop-dev.ts",
+		"scripts/status.ts",
+		"scripts/supplier-check.ts",
+		".claude/settings.json",
+		"src/dropship/suppliers/supplier.ts",
+		"src/dropship/suppliers/mapping.ts",
+		"src/dropship/suppliers/index.server.ts",
+		"src/dropship/suppliers/cj/client.ts",
+		"src/dropship/suppliers/cj/supplier.server.ts",
+		"src/dropship/suppliers/cj/connection.server.ts",
+		"src/dropship/suppliers/cj/address.ts",
+		"src/dropship/suppliers/cj/images.ts",
+		"src/dropship/suppliers/cj/push.server.ts",
+		"src/dropship/suppliers/cj/webhook.server.ts",
+		"src/dropship/suppliers/cj/search.server.ts",
+		"src/dropship/suppliers/cj/wallet.server.ts",
+		"src/dropship/fulfill.ts",
+		"src/dropship/config.server.ts",
+		"src/dropship/http.ts",
+		"src/dropship/whop-webhook.server.ts",
+		"src/dropship/supplier-webhook.server.ts",
+		"src/dropship/track.server.ts",
+		"src/dropship/setup-status.server.ts",
+		"src/dropship/selling.server.ts",
+		"src/dropship/store-order.ts",
+		"src/dropship/store-mark.server.ts",
+		"src/dropship/server-key.server.ts",
+		"src/dropship/version.ts",
+		"src/dropship/order-sender.ts",
+		"src/dropship/whop-fulfillment.server.ts",
+		"src/dropship/after-answer.server.ts",
+		"src/dropship/whop-rest.server.ts",
+		"src/dropship/variants.server.ts",
+		"src/dropship/order-webhook.server.ts",
+		"src/dropship/store-app.server.ts",
+		"src/api-version.ts",
+		"src/dropship/TrackPage.tsx",
+		"src/dropship/admin/gate.server.ts",
+		"src/dropship/admin/oauth.server.ts",
+		"src/dropship/admin/sign-in.server.ts",
+		"src/dropship/suppliers/cj/connect.server.ts",
+		"src/dropship/admin/shared.ts",
+		"src/dropship/admin/admin.functions.ts",
+		"src/dropship/admin/actions.server.ts",
+		"src/dropship/admin/AdminFrame.tsx",
+		"src/dropship/admin/AdminHub.tsx",
+		"src/dropship/admin/ConnectForm.tsx",
+		"src/dropship/admin/ImportForm.tsx",
+		"src/dropship/admin/styles.ts",
+		"src/dropship/import/plan.ts",
+		"src/dropship/import/codes.ts",
+		"src/dropship/import/seal.server.ts",
+		"src/dropship/import/store-read.server.ts",
+		"src/dropship/import/supplier-read.server.ts",
+		"src/dropship/import/create.server.ts",
+		"src/dropship/import/steps.server.ts",
+		"src/dropship/import/headless.ts",
+		"src/dropship/import/block-draft.ts",
+		"src/dropship/status-report.ts",
+		"src/dropship/policies.server.ts",
+		"src/dropship/policy-pdf.ts",
+		"src/dropship/admin/import-client.ts",
+		"src/dropship/admin/import-run.ts",
+		"src/dropship/admin/DraftEditor.tsx",
+		"src/dropship/admin/FindOnCj.tsx",
+		"src/dropship/admin/LinkToCj.tsx",
+		"src/dropship/holds.ts",
+		"src/dropship/admin/hub-shared.ts",
+		"src/dropship/admin/attention.server.ts",
+		"src/dropship/admin/orders.server.ts",
+		"src/dropship/admin/hub.server.ts",
+		"src/dropship/admin/hub-client.ts",
+		"src/dropship/admin/HubElements.tsx",
+		"src/dropship/admin/SetupTab.tsx",
+		"src/dropship/admin/OrdersTab.tsx",
+		"src/dropship/admin/MoneyTab.tsx",
+		"src/dropship/suppliers/cj/send-waiting.ts",
+		"src/dropship/suppliers/cj/order-route.ts",
+		"src/routes/api.webhooks.whop.ts",
+		"src/routes/api.webhooks.cj.ts",
+		"src/routes/api.track.ts",
+		"src/routes/api.setup-status.ts",
+		"src/routes/api.admin.connect.ts",
+		"src/routes/api.admin.import.ts",
+		"src/routes/api.admin.orders.ts",
+		"src/routes/api.admin.hub.ts",
+		"src/routes/api.admin.refund.ts",
+		"src/routes/api.auth.login.ts",
+		"src/routes/api.auth.callback.ts",
+		"src/routes/api.auth.logout.ts",
+		"src/routes/track.tsx",
+		"src/routes/admin.tsx",
+		"src/routes/admin.index.tsx",
+		"src/routes/admin.connect.tsx",
+		"src/routes/admin.import.tsx",
+		"src/custom/phone.ts",
+		"src/custom/checkout/DeliveryAddress.tsx",
+		"src/shop/catalog.server.ts",
+		"src/shop/catalog.functions.ts",
+		"src/shop/meta.ts",
+		".agents/skills/shop-setup/SKILL.md",
+		".claude/skills/shop-setup/SKILL.md",
+		"README.md",
+		"SETUP.md"
+	],
+	"markers": [
+		{
+			"path": "CLAUDE.md",
+			"text": "@AGENTS.md"
+		},
+		{
+			"path": "GEMINI.md",
+			"text": "@./AGENTS.md"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/client.ts",
+			"text": "export class CjClient"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/client.ts",
+			"text": "nextStart = start + CJ_SPACING_MS"
+		},
+		{
+			"path": "src/dropship/suppliers/mapping.ts",
+			"text": "export function readMapping("
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "export async function fulfill("
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "orderNumber: payment.id"
+		},
+		{
+			"path": "src/dropship/suppliers/supplier.ts",
+			"text": "export interface Supplier {"
+		},
+		{
+			"path": "src/dropship/suppliers/supplier.ts",
+			"text": "export function orderItems("
+		},
+		{
+			"path": "src/dropship/suppliers/index.server.ts",
+			"text": "export function activeSupplier("
+		},
+		{
+			"path": "src/dropship/suppliers/cj/supplier.server.ts",
+			"text": "export const cjSupplier: Supplier = {"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/supplier.server.ts",
+			"text": "orderNumber: draft.orderNumber,"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/supplier.server.ts",
+			"text": "duplicate: failure instanceof CjError && failure.code === CJ_DUPLICATE_ORDER,"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/supplier.server.ts",
+			"text": "const grouped = orderItems(draft, MAX_CJ_QUANTITY);"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/supplier.server.ts",
+			"text": "shopLogisticsType: 2,"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/push.server.ts",
+			"text": "if (!sameSignature(await cjSignature(openId, rawBody), sign.trim())) {"
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "if (supplier.failure(failure).duplicate) {"
+		},
+		{
+			"path": "src/dropship/supplier-webhook.server.ts",
+			"text": "export async function handleSupplierWebhook("
+		},
+		{
+			"path": "src/dropship/supplier-webhook.server.ts",
+			"text": "if (!(await hook.verify(request, raw))) return json(hook.answer);"
+		},
+		{
+			"path": "src/dropship/selling.server.ts",
+			"text": "return activeSupplier().connection(now).state === \"connected\";"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/connection.server.ts",
+			"text": "export function cjConnection("
+		},
+		{
+			"path": "src/dropship/whop-webhook.server.ts",
+			"text": "export async function handleWhopWebhook("
+		},
+		{
+			"path": "src/dropship/order-sender.ts",
+			"text": "export function storeSendsOrders("
+		},
+		{
+			"path": "src/dropship/order-sender.ts",
+			"text": "return named === \"store\" && orderSenderSince() !== null ? \"store\" : \"whop-fulfillment\";"
+		},
+		{
+			"path": "src/dropship/order-sender.ts",
+			"text": "export function paidBeforeSwitch("
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "if (paidBeforeSwitch(payment)) return hold(paymentId, \"before_switch\");"
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "if (paidBeforeSwitch(payment)) return { kind: \"before_switch\" };"
+		},
+		{
+			"path": "src/dropship/admin/actions.server.ts",
+			"text": "if (before.length > 0) return json({ error: \"before_switch\", paymentIds: before }, 409);"
+		},
+		{
+			"path": "src/dropship/whop-webhook.server.ts",
+			"text": "if (!storeSendsOrders()) return json({ ok: true, ignored: \"whop_fulfillment\" });"
+		},
+		{
+			"path": "src/dropship/supplier-webhook.server.ts",
+			"text": "if (!storeSendsOrders()) return Promise.resolve({ action: \"ignored\", count: 0 });"
+		},
+		{
+			"path": "src/dropship/admin/actions.server.ts",
+			"text": "if (body.action !== \"attention\" && !storeSendsOrders()) {"
+		},
+		{
+			"path": "src/dropship/admin/orders.server.ts",
+			"text": "if (!storeSendsOrders()) return { code: \"refunded\", cj: null };"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/webhook.server.ts",
+			"text": "export async function handleCjWebhook("
+		},
+		{
+			"path": "src/dropship/track.server.ts",
+			"text": "export async function lookUpOrder("
+		},
+		{
+			"path": "src/dropship/setup-status.server.ts",
+			"text": "export async function setupStatus("
+		},
+		{
+			"path": "src/dropship/selling.server.ts",
+			"text": "export async function sellingRefusal("
+		},
+		{
+			"path": "src/dropship/selling.server.ts",
+			"text": "export async function readyToSell("
+		},
+		{
+			"path": "src/routes/api.webhooks.whop.ts",
+			"text": "handleWhopWebhook(request)"
+		},
+		{
+			"path": "src/routes/api.webhooks.cj.ts",
+			"text": "handleCjWebhook(request)"
+		},
+		{
+			"path": "src/routes/api.track.ts",
+			"text": "lookUpOrder("
+		},
+		{
+			"path": "src/routes/api.setup-status.ts",
+			"text": "setupStatus(request)"
+		},
+		{
+			"path": "src/lib/checkout/order.functions.ts",
+			"text": "sellingRefusal(store, items)"
+		},
+		{
+			"path": "src/custom/store.server.ts",
+			"text": "readyToSell(accountId, heroId)"
+		},
+		{
+			"path": "vite.config.ts",
+			"text": "stripLocalPaths(),"
+		},
+		{
+			"path": "src/lib/checkout/settings.ts",
+			"text": "requirePhone: true"
+		},
+		{
+			"path": "src/lib/checkout/charge-attempt.ts",
+			"text": "dropship:"
+		},
+		{
+			"path": "src/lib/checkout/charge-flow.ts",
+			"text": "phone: input.phone"
+		},
+		{
+			"path": "src/lib/checkout/use-charge-attempt.ts",
+			"text": "dropship:"
+		},
+		{
+			"path": "src/lib/checkout/use-wallet-sheet.ts",
+			"text": "requestPayerPhone: CHECKOUT_SETTINGS.requirePhone"
+		},
+		{
+			"path": "src/lib/checkout/order.handlers.ts",
+			"text": "const unphoned = CHECKOUT_SETTINGS.requirePhone && !phone"
+		},
+		{
+			"path": "src/lib/checkout/order.handlers.ts",
+			"text": "...storeOrderMetadata(phone, marker)"
+		},
+		{
+			"path": "src/lib/checkout/charge-flow.ts",
+			"text": "store: STORE_MARKER"
+		},
+		{
+			"path": "src/dropship/store-order.ts",
+			"text": "export function readStoreOrder("
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "\"outside_store\","
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "const origin = readStoreOrder("
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "await storeMarkerSigned(origin, payment.quote_id)"
+		},
+		{
+			"path": "src/dropship/store-mark.server.ts",
+			"text": "export async function storeMarkerSigned("
+		},
+		{
+			"path": "src/lib/checkout/order.handlers.ts",
+			"text": "const marker = await signStoreMarker(markerVersion, quoteId, phone);"
+		},
+		{
+			"path": "src/dropship/server-key.server.ts",
+			"text": "export async function signedText("
+		},
+		{
+			"path": "src/dropship/server-key.server.ts",
+			"text": "const set = signingKeyOf(process.env[SIGNING_ENV]);"
+		},
+		{
+			"path": "src/dropship/store-app.server.ts",
+			"text": "export async function ensureSigningKey("
+		},
+		{
+			"path": "src/dropship/admin/sign-in.server.ts",
+			"text": "const signing = await ensureSigningKey();"
+		},
+		{
+			"path": "src/dropship/selling.server.ts",
+			"text": "if (!(await signingReady())) return false;"
+		},
+		{
+			"path": "src/dropship/selling.server.ts",
+			"text": "if (!(await signingReady())) {"
+		},
+		{
+			"path": "src/dropship/setup-status.server.ts",
+			"text": "status.signingKey &&"
+		},
+		{
+			"path": "src/dropship/whop-rest.server.ts",
+			"text": "if (mode === \"key\") headers.Authorization"
+		},
+		{
+			"path": "src/dropship/config.server.ts",
+			"text": "export function whopAuthMode("
+		},
+		{
+			"path": "src/dropship/whop-webhook.server.ts",
+			"text": "export const ANSWER_MS = 4_500"
+		},
+		{
+			"path": "src/dropship/whop-rest.server.ts",
+			"text": "\"Api-Version-Date\": API_VERSION_DATE"
+		},
+		{
+			"path": "src/whop.server.ts",
+			"text": "apiVersionDate: API_VERSION_DATE"
+		},
+		{
+			"path": "src/dropship/variants.server.ts",
+			"text": "allow_multiple_quantity: true"
+		},
+		{
+			"path": "src/dropship/variants.server.ts",
+			"text": "custom_fields: customFields"
+		},
+		{
+			"path": "src/custom/checkout/DeliveryAddress.tsx",
+			"text": "type=\"tel\""
+		},
+		{
+			"path": "src/routes/checkout.$planId.tsx",
+			"text": "dropship:"
+		},
+		{
+			"path": "src/routes/order-complete.tsx",
+			"text": "dropship:"
+		},
+		{
+			"path": "src/dropship/admin/gate.server.ts",
+			"text": "export async function ownerOnly("
+		},
+		{
+			"path": "src/dropship/admin/gate.server.ts",
+			"text": "if (!sameOrigin(request)) return json({ error: \"cross_site\" }, 403);"
+		},
+		{
+			"path": "src/dropship/admin/gate.server.ts",
+			"text": "const who = await userInfo(fresh.tokens.access);"
+		},
+		{
+			"path": "src/dropship/admin/gate.server.ts",
+			"text": "if (who.value.userId !== fresh.tokens.userId) return signedOut(true);"
+		},
+		{
+			"path": "src/dropship/admin/oauth.server.ts",
+			"text": "if (!(await signedText(SESSION_LABEL, body, signature))) return null;"
+		},
+		{
+			"path": "src/dropship/admin/oauth.server.ts",
+			"text": "export const NO_INJECT = { \"x-whop-inject-key\": \"none\" } as const;"
+		},
+		{
+			"path": "src/dropship/admin/sign-in.server.ts",
+			"text": "code_challenge_method: \"S256\""
+		},
+		{
+			"path": "src/dropship/admin/sign-in.server.ts",
+			"text": "const owner = await isStoreOwner(who.value.userId, { fresh: true });"
+		},
+		{
+			"path": "src/dropship/suppliers/cj/connect.server.ts",
+			"text": "export async function connectWithKey("
+		},
+		{
+			"path": "src/dropship/suppliers/cj/connect.server.ts",
+			"text": "export async function connectFromTerminal("
+		},
+		{
+			"path": "src/dropship/order-webhook.server.ts",
+			"text": "export async function ensureOrderWebhook("
+		},
+		{
+			"path": "src/dropship/order-webhook.server.ts",
+			"text": "api_version_date: API_VERSION_DATE"
+		},
+		{
+			"path": "src/routes/api.auth.login.ts",
+			"text": "startSignIn(request)"
+		},
+		{
+			"path": "src/routes/api.auth.callback.ts",
+			"text": "finishSignIn(request)"
+		},
+		{
+			"path": "src/routes/api.auth.logout.ts",
+			"text": "signOut(request)"
+		},
+		{
+			"path": "src/routes/api.admin.connect.ts",
+			"text": "handleConnect(request)"
+		},
+		{
+			"path": "src/routes/admin.tsx",
+			"text": "loader: () => loadAdminGate()"
+		},
+		{
+			"path": "src/routes/api.admin.import.ts",
+			"text": "handleImport(request)"
+		},
+		{
+			"path": "src/dropship/admin/actions.server.ts",
+			"text": "const answer = await importStep(body);"
+		},
+		{
+			"path": "src/dropship/import/steps.server.ts",
+			"text": "export async function importStep("
+		},
+		{
+			"path": "src/dropship/import/steps.server.ts",
+			"text": "return done(await retireForReplace(productId));"
+		},
+		{
+			"path": "src/dropship/import/create.server.ts",
+			"text": "if (!(await ships(store.accountId, productId))) return fail(\"not_ready\");"
+		},
+		{
+			"path": "src/dropship/import/headless.ts",
+			"text": "export async function runHeadlessImport("
+		},
+		{
+			"path": "scripts/import.ts",
+			"text": "if (!(await checkTarget(run, WORDS))) return 1;"
+		},
+		{
+			"path": "scripts/import.ts",
+			"text": "if (oauthClientId() !== appId) {"
+		},
+		{
+			"path": "src/dropship/import/headless.ts",
+			"text": "const live = deps.origin ? liveStoreOf(await deps.get(statusUrl(deps.origin))) : null;"
+		},
+		{
+			"path": "scripts/import.ts",
+			"text": "const business = await checkAccount(run, WORDS);"
+		},
+		{
+			"path": "scripts/import.ts",
+			"text": "const found = devRun(WORDS);"
+		},
+		{
+			"path": "scripts/whop-dev.ts",
+			"text": "if (value !== undefined && !shellOverride(name)) childEnv[name] = value;"
+		},
+		{
+			"path": "scripts/whop-dev.ts",
+			"text": "const origin = whopOrigin();"
+		},
+		{
+			"path": "scripts/whop-dev.ts",
+			"text": "if (name === \"WHOP_CONFIG_DIR\" || name.startsWith(\"WHOP_CLI_\")) return false;"
+		},
+		{
+			"path": "scripts/status.ts",
+			"text": "if (!(await checkTarget(run, WORDS))) return 1;"
+		},
+		{
+			"path": "scripts/status.ts",
+			"text": "const business = await checkAccount(run, WORDS);"
+		},
+		{
+			"path": "scripts/status.ts",
+			"text": "const found = devRun(WORDS);"
+		},
+		{
+			"path": "scripts/import.ts",
+			"text": "transport: async (body) => importStep(body),"
+		},
+		{
+			"path": "scripts/dev.mjs",
+			"text": "? [\"bun\", [\"scripts/import.ts\"]]"
+		},
+		{
+			"path": "scripts/dev.mjs",
+			"text": "const importing = linked && process.env.IMPORT_RUN?.trim() === \"1\";"
+		},
+		{
+			"path": "scripts/dev.mjs",
+			"text": "? [\"bun\", [\"scripts/status.ts\"]]"
+		},
+		{
+			"path": "src/dropship/import/create.server.ts",
+			"text": "if (await isVisible(productId)) return { ok: true, archived: touched };"
+		},
+		{
+			"path": "package.json",
+			"text": "\"dev\": \"node scripts/dev.mjs\""
+		},
+		{
+			"path": "package.json",
+			"text": "\"import\": \"bun scripts/import.ts\""
+		},
+		{
+			"path": "package.json",
+			"text": "\"status\": \"bun scripts/status.ts\""
+		},
+		{
+			"path": "src/dropship/import/seal.server.ts",
+			"text": "export async function unseal("
+		},
+		{
+			"path": "src/dropship/import/supplier-read.server.ts",
+			"text": "session.lookupProduct(ref, { country: SHIP_COUNTRY, stock: true })"
+		},
+		{
+			"path": "src/dropship/import/create.server.ts",
+			"text": "collect_shipping_address: true,"
+		},
+		{
+			"path": "src/dropship/import/create.server.ts",
+			"text": "export async function readBack("
+		},
+		{
+			"path": "src/dropship/import/create.server.ts",
+			"text": "if (choice.price < planned.landed) return fail(\"below_cost\");"
+		},
+		{
+			"path": "src/dropship/variants.server.ts",
+			"text": "idempotencyKey: `${activeSupplierId()}-${input.productId}-${input.mapping.pid}-${input.mapping.vid}-${input.mapping.units}`"
+		},
+		{
+			"path": "src/dropship/supplier-webhook.server.ts",
+			"text": "await updateStoreVariant(variant.id, { stock }"
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "export async function paymentGate("
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "export async function cancelAtCj("
+		},
+		{
+			"path": "src/dropship/whop-webhook.server.ts",
+			"text": "case \"refund.updated\":"
+		},
+		{
+			"path": "src/dropship/order-webhook.server.ts",
+			"text": "\"refund.updated\","
+		},
+		{
+			"path": "src/dropship/fulfill.ts",
+			"text": "const prepared = await prepareCjOrder(paymentId, options);"
+		},
+		{
+			"path": "src/dropship/admin/attention.server.ts",
+			"text": "export async function buildAttention("
+		},
+		{
+			"path": "src/dropship/admin/attention.server.ts",
+			"text": "const gate = await paymentGate(payment, accountId);"
+		},
+		{
+			"path": "src/dropship/admin/attention.server.ts",
+			"text": "\"refunded_unpaid_at_cj\""
+		},
+		{
+			"path": "src/dropship/admin/hub.server.ts",
+			"text": "if (scopes.length === 0) return null;"
+		},
+		{
+			"path": "src/dropship/admin/hub.server.ts",
+			"text": "scoped_actions: scopes,"
+		},
+		{
+			"path": "src/dropship/admin/orders.server.ts",
+			"text": "export async function refundOrder("
+		},
+		{
+			"path": "src/dropship/admin/actions.server.ts",
+			"text": "return json(await refundOrder(body.paymentId));"
+		},
+		{
+			"path": "src/routes/api.admin.orders.ts",
+			"text": "handleOrders(request)"
+		},
+		{
+			"path": "src/routes/api.admin.hub.ts",
+			"text": "handleHub(request)"
+		},
+		{
+			"path": "src/routes/api.admin.refund.ts",
+			"text": "handleRefund(request)"
+		},
+		{
+			"path": "src/routes/__root.tsx",
+			"text": "loadStoreName()"
+		},
+		{
+			"path": "src/components/layout/Header.tsx",
+			"text": "{storeName || \"Store\"}"
+		},
+		{
+			"path": "src/components/layout/Header.tsx",
+			"text": "dropship: the store sells one product on its home page, so there is no"
+		},
+		{
+			"path": "src/custom/store.server.ts",
+			"text": "export async function shownProductIds("
+		},
+		{
+			"path": "src/routes/products.$slug.tsx",
+			"text": "if (!piece && !data.unread) throw notFound();"
+		},
+		{
+			"path": "src/routes/collections.$label.tsx",
+			"text": "loader: () => loadShop(),"
+		},
+		{
+			"path": "src/components/layout/Footer.tsx",
+			"text": "{ label: \"Track your order\", to: \"/track\" },"
+		},
+		{
+			"path": "src/components/layout/Footer.tsx",
+			"text": "const ownerLink = { label: \"Owner sign-in\", to: \"/admin\" } as const;"
+		},
+		{
+			"path": "src/components/layout/Footer.tsx",
+			"text": "to={ownerLink.to}"
+		},
+		{
+			"path": "src/shop/catalog.server.ts",
+			"text": "if (!view || !shown.has(view.id)) return null;"
+		},
+		{
+			"path": "src/shop/catalog.server.ts",
+			"text": ".filter((item) => !item.free)"
+		}
+	]
+}

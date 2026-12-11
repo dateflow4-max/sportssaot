@@ -1,0 +1,89 @@
+/* The store's colors: the one place they are defined. Every page, the rack,
+   the bag and the owner hub read them as var(--color-*). Change a value here
+   and it changes everywhere it is used. The first seven are the look; the
+   rest are the shades the store draws with (the rack's chrome rail and hang
+   tag, shadows, the signup band on the accent, the owner hub's notes).
+   Colors that code needs as plain values (the checkout's accent, the
+   checkout header's logo image, swatches) are in src/blueprint/brand.ts.
+   Loaded on every page by src/routes/__root.tsx. */
+
+/* palette:start */
+:root {
+  --color-bg: #E9E8E3;          /* page background (grey paper) */
+  --color-surface: #DFDED8;     /* reviews, photo backdrops, panels */
+  --color-fg: #121212;          /* text and lines (ink) */
+  --color-muted: #5D5C57;       /* secondary text */
+  --color-accent: #2236FF;      /* the name, buttons, signup band, hang tag */
+  --color-accent-fg: #FFFFFF;   /* text on the accent */
+  --color-border: var(--color-line); /* rules and field borders */
+
+  /* The storefront (src/shop/styles.ts) */
+  --color-line: rgba(18, 18, 18, .16);
+  --color-body: #3D3C38;
+  --color-faint: #9A9893;
+  --color-chip: #CFCEC8;
+  --color-ink-soft: #3A3734;
+  --color-rule: #DDD8D0;
+  --color-details: #5A5550;
+  --color-bag-rule: #F0EDE8;
+  --color-thumb: #E9E4DC;
+  --color-dim: rgba(22, 21, 20, .16);
+  --color-scrim: rgba(22, 21, 20, .38);
+  --color-veil-96: rgba(255, 255, 255, .96);
+  --color-veil-94: rgba(255, 255, 255, .94);
+  --color-ring: rgba(0, 0, 0, .14);
+  --color-bag-shadow: rgba(0, 0, 0, .12);
+  --color-signup-muted: #C9C4BC;
+  --color-signup-field: #4A4743;
+  --color-signup-hint: #8F8A83;
+  --color-on-accent-60: rgba(255, 255, 255, .6);
+  --color-on-accent-70: rgba(255, 255, 255, .7);
+  --color-on-accent-75: rgba(255, 255, 255, .75);
+  --color-on-accent-82: rgba(255, 255, 255, .82);
+
+  /* The rack (src/shop/ui/Rack.tsx): the chrome rail, its end caps, the
+     hang tag's string and card, and the shadows under the pieces */
+  --color-rail-1: #fbfbfa;
+  --color-rail-2: #d7d7d4;
+  --color-rail-3: #8e8e8a;
+  --color-rail-4: #c4c4c0;
+  --color-rail-5: #f2f2f0;
+  --color-rail-end-1: #f6f6f4;
+  --color-rail-end-2: #b7b7b3;
+  --color-rail-end-3: #ececea;
+  --color-string: #3a3a36;
+  --color-tag: #f7f6f1;
+  --color-shade-06: rgba(18, 18, 18, .06);
+  --color-shade-08: rgba(18, 18, 18, .08);
+  --color-shade-10: rgba(18, 18, 18, .10);
+  --color-shade-12: rgba(18, 18, 18, .12);
+  --color-shade-14: rgba(18, 18, 18, .14);
+  --color-shade-25: rgba(18, 18, 18, .25);
+
+  /* White pages: the document, Track your order, the kit's header and cards */
+  --color-page: #ffffff;
+  --color-page-fg: #111111;
+  --color-text-soft: #333333;
+  --color-kit-line: #eee;
+  --color-kit-soft: #f2f2f2;
+  --color-buy-shadow: rgba(0, 0, 0, 0.12);
+
+  /* The owner hub (/admin, src/dropship/admin/styles.ts) */
+  --color-admin-ink: #111111;
+  --color-admin-muted: #666666;
+  --color-admin-line: #e4e4e4;
+  --color-admin-soft: #f5f5f3;
+  --color-admin-text: #444444;
+  --color-admin-dash: #c8c8c8;
+  --color-admin-next: #fafaf8;
+  --color-admin-shadow: rgba(0, 0, 0, 0.08);
+  --color-alert: #b3261e;
+  --color-good: #1d7a3a;
+  --color-good-bg: #e3f3e8;
+  --color-bad-bg: #fbe4e2;
+  --color-bad-fg: #6b1510;
+  --color-caution-bg: #fff4d6;
+  --color-caution-fg: #5c4400;
+  --color-caution-strong: #8a5a00;
+}
+/* palette:end */

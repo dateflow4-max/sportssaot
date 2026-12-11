@@ -1,0 +1,63 @@
+{
+  "name": "activewear-store",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "import": "bun scripts/import.ts",
+    "status": "bun scripts/status.ts",
+    "supplier-check": "bun scripts/supplier-check.ts",
+    "generate-routes": "tsr generate",
+    "build": "node scripts/guard.mjs && vite build",
+    "guard": "node scripts/guard.mjs",
+    "preview": "vite preview",
+    "deploy": "whop apps deploy",
+    "typecheck": "tsc --noEmit",
+    "setup:check": "bun scripts/status.ts"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@tanstack/react-devtools": "0.10.13",
+    "@tanstack/react-router": "1.170.44",
+    "@tanstack/react-router-devtools": "1.167.2",
+    "@tanstack/react-start": "1.169.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.3",
+    "@whop/sdk": "2.4.0",
+    "@whop/elements": "1.9.0",
+    "@whop/elements-react": "1.9.0",
+    "zustand": "5.0.15"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.64.0",
+    "@tanstack/devtools-vite": "0.8.5",
+    "@tanstack/router-cli": "1.167.44",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "typescript": "6.0.3",
+    "vite": "8.3.4",
+    "wrangler": "4.151.0",
+    "@whop/cli": "0.26.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss",
+      "sharp",
+      "workerd"
+    ]
+  },
+  "whopStorefrontOverlay": 2,
+  "overrides": {
+    "ws": "8.23.1",
+    "seroval": "1.6.11",
+    "seroval-plugins": "1.6.11",
+    "undici": "7.30.1"
+  }
+}

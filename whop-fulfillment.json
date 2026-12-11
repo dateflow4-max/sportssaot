@@ -1,0 +1,4 @@
+{
+	"about": "Whop Fulfillment's install link: a public app listing anyone can open, the same for every store, not a store's or a business's id. src/dropship/order-sender.ts reads it (WHOP_FULFILLMENT_INSTALL_URL). The build guard lets this one id ship, here only, inside this link.",
+	"installUrl": "https://whop.com/apps/app_DnCuLxL1pRSZtP/install/"
+}

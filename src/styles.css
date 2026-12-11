@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* The store's pages and Whop's payment elements are designed light. */
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-page-fg);
+}
