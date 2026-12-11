@@ -1,4 +1,5 @@
 import type { Amount } from "../lib/checkout/order";
+import { frameSequence } from "../custom/frames";
 import type { CatalogItem } from "./catalog.server";
 
 // Browser-safe: the rack's pieces, made from the store's catalog. Every
@@ -18,6 +19,13 @@ export type Piece = {
 	/** Facing out (the gallery's first photo) and side-on (its second). */
 	front: string | null;
 	side: string | null;
+	/**
+	 * The piece's front-to-side frame sequence (public/frames/<slug>/),
+	 * when its metadata says `frames: "1"`: the gallery's first photo is
+	 * the front frame and its second is the side (last) frame. Empty for
+	 * ordinary two-photo pieces.
+	 */
+	frames: string[];
 	era: string | null;
 	condition: string | null;
 	size: string | null;
@@ -36,7 +44,10 @@ export function pieceOf(item: CatalogItem): Piece {
 	const forSale = item.variants.find((variant) => variant.available);
 	const shown = forSale ?? item.variants[0];
 	const size = item.meta.size ?? shown?.attributes.size ?? shown?.attributes.Size ?? null;
-	const [front, side] = item.photos.length > 0 ? item.photos : item.image ? [item.image] : [];
+	const photos = item.photos.length > 0 ? item.photos : item.image ? [item.image] : [];
+	const frames = item.meta.frames ? frameSequence(item.slug) : [];
+	const front = photos[0] ?? null;
+	const side = photos[1] ?? photos[0] ?? null;
 	return {
 		id: item.id,
 		slug: item.slug,
@@ -44,8 +55,9 @@ export function pieceOf(item: CatalogItem): Piece {
 		planId: shown?.planId ?? null,
 		price: shown?.price ?? null,
 		available: Boolean(forSale),
-		front: front ?? null,
-		side: side ?? front ?? null,
+		front,
+		side,
+		frames,
 		era: item.meta.era,
 		condition: item.meta.condition,
 		size,

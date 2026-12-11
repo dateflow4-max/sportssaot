@@ -21,6 +21,10 @@
 // | `sort`       | Its place on the rack, lowest first (then by name)        |
 // | `starter`    | "1": the piece came with the blueprint; `bun run status` counts these |
 // | `kind`       | "top", "bottom" or "layer": the Shop page's filters       |
+// | `frames`     | "1": this piece has a frame sequence in                 |
+// |              | public/frames/<source_slug>/ turning front to side;     |
+// |              | its gallery holds front, side and middle photos. The    |
+// |              | rack and product view play the frames (rack-engine)     |
 //
 // Anything else in metadata is ignored here.
 
@@ -39,6 +43,8 @@ export type ShopMeta = {
 	inseam: string | null;
 	/** The size its label says, shown in Details when it differs. */
 	tagSize: string | null;
+	/** The gallery is a front-to-side frame sequence to animate, not photos. */
+	frames: boolean;
 };
 
 const TEXT_LIMIT = 80;
@@ -89,5 +95,6 @@ export function shopMeta(metadata: unknown): ShopMeta {
 		waist: inches(read.waist),
 		inseam: inches(read.inseam),
 		tagSize: text(read.tag_size, SHORT_LIMIT),
+		frames: text(read.frames) === "1",
 	};
 }

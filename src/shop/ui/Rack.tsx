@@ -74,6 +74,11 @@ const RACK_STYLES = `
 .r-lift .r-front { transform: translateX(-50%) scaleX(.22); opacity: 0; filter: drop-shadow(0 18px 22px var(--color-shade-10)); }
 .r-g.on .r-side { opacity: 0; transform: translateX(-50%) scaleX(2.6); }
 .r-g.on .r-front { opacity: 1; transform: translateX(-50%) scaleX(1); }
+/* Frame pieces turn by playing real frames, not by squeezing the front
+   photo: no scaleX fake turn on either photo. */
+.r-g[data-frames] .r-front { transform: translateX(-50%); }
+.r-g[data-frames].on .r-front { transform: translateX(-50%) scaleX(1); }
+.r-g[data-frames].on .r-side { transform: translateX(-50%); }
 .r-g:focus-visible .r-side { outline: 2px solid var(--accent); outline-offset: 4px; }
 .r-g.sold .r-lift { filter: grayscale(1); opacity: .4; }
 .r-g.sold.on .r-lift { opacity: .62; }
@@ -257,6 +262,7 @@ export function RackView(props: {
 				price: piece.available ? (priceText(piece.price) ?? "") : "Sold",
 			})),
 			sold: pieces.map((piece) => !piece.available),
+			frames: pieces.map((piece) => piece.frames),
 			fill: (index) => {
 				flushSync(() => {
 					setShown(index);
@@ -313,6 +319,7 @@ export function RackView(props: {
 									type="button"
 									className={entry.available ? "r-g" : "r-g sold"}
 									data-piece={entry.slug}
+									data-frames={entry.frames.length > 2 ? "1" : undefined}
 									aria-label={`${entry.era ? `${entry.era} ` : ""}${entry.title}${entry.size ? `, size ${entry.size}` : ""}, ${entry.available ? (priceText(entry.price) ?? "") : "sold"}`}
 								>
 									<span className="r-sway">

@@ -38,7 +38,20 @@ export const loadPieces = createServerFn({ method: "GET" }).handler(async (): Pr
 		const pieces = catalog.items
 			.map((item): PagePiece => {
 				const piece = pieceOf(item);
-				const photos = item.photos.length > 0 ? item.photos : piece.front ? [piece.front] : [];
+				// A frames piece's animation sequence lives in
+				// public/frames/, not its gallery (Whop galleries cap at
+				// 8): its page shows the gallery's front, side and
+				// middle photos.
+				const photos =
+					piece.frames.length > 2
+						? [...new Set([piece.front, piece.side, item.photos[2]])].filter(
+								(url): url is string => Boolean(url),
+							)
+						: item.photos.length > 0
+							? item.photos
+							: piece.front
+								? [piece.front]
+								: [];
 				return { ...piece, photos, tagSize: item.meta.tagSize };
 			})
 			.filter((piece) => piece.front);

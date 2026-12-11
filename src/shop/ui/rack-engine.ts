@@ -12,6 +12,8 @@ export type RackCaption = { era: string; rest: string; price: string };
 export type RackOptions = {
 	captions: RackCaption[];
 	sold: boolean[];
+	/** Per piece: its front-to-side frame sequence, or empty for a two-photo piece. */
+	frames?: string[][];
 	/** Draw piece `index` in the product view, synchronously (the engine measures it next). */
 	fill: (index: number) => void;
 	/** The piece the product view shows, or null once it closes. */
@@ -63,6 +65,86 @@ export function startRack(root: HTMLElement, options: RackOptions): RackEngine {
 		x: 0,
 		shift: 0,
 	}));
+
+	// Frame sequences (metadata `frames: "1"`): the piece's gallery is a
+	// garment turning front-to-side. On the rack it plays through the frames
+	// while turned to face you, side first then ping-ponging; in the product
+	// view it turns slowly front-to-side and back. Ordinary two-photo pieces
+	// keep the side/front cross-fade. Frames preload in the background (and
+	// on first hover), never blocking the rack's first paint.
+	const preloadedFrames = new Set<number>();
+	function preloadFrames(i: number) {
+		if (preloadedFrames.has(i)) return;
+		preloadedFrames.add(i);
+		for (const url of options.frames?.[i] ?? []) {
+			const img = new Image();
+			img.src = url;
+			void img.decode().catch(() => {});
+		}
+	}
+	let rackFrameTimer = 0;
+	let rackFrameHanger = -1;
+	function stopRackFrames(restore = true) {
+		if (rackFrameTimer) window.clearInterval(rackFrameTimer);
+		rackFrameTimer = 0;
+		if (restore && rackFrameHanger >= 0) {
+			const front = garments[rackFrameHanger]?.el.querySelector<HTMLImageElement>(".r-front");
+			const first = (options.frames?.[rackFrameHanger] ?? [])[0];
+			if (front && first) front.src = first;
+		}
+		rackFrameHanger = -1;
+	}
+	function playRackFrames(i: number) {
+		stopRackFrames(false);
+		if (reduce) return;
+		const frames = options.frames?.[i] ?? [];
+		if (frames.length < 3) return;
+		preloadFrames(i);
+		const front = garments[i].el.querySelector<HTMLImageElement>(".r-front");
+		if (!front) return;
+		front.src = frames[frames.length - 1];
+		let at = frames.length - 1;
+		let dir = -1;
+		const stepMs = Math.max(12, Math.min(33, Math.round(700 / frames.length)));
+		rackFrameHanger = i;
+		rackFrameTimer = window.setInterval(() => {
+			at += dir;
+			if (at <= 0) {
+				at = 0;
+				dir = 1;
+			} else if (at >= frames.length - 1) {
+				at = frames.length - 1;
+				dir = -1;
+			}
+			front.src = frames[at];
+		}, stepMs);
+	}
+	let heroFrameTimer = 0;
+	function stopHeroFrames() {
+		if (heroFrameTimer) window.clearInterval(heroFrameTimer);
+		heroFrameTimer = 0;
+	}
+	function playHeroFrames(i: number) {
+		stopHeroFrames();
+		if (reduce) return;
+		const frames = options.frames?.[i] ?? [];
+		if (frames.length < 3) return;
+		preloadFrames(i);
+		let at = 0;
+		let dir = 1;
+		const stepMs = Math.max(16, Math.min(40, Math.round(1400 / frames.length)));
+		heroFrameTimer = window.setInterval(() => {
+			at += dir;
+			if (at >= frames.length - 1) {
+				at = frames.length - 1;
+				dir = -1;
+			} else if (at <= 0) {
+				at = 0;
+				dir = 1;
+			}
+			hero.src = frames[at];
+		}, stepMs);
+	}
 
 	let layout = { railLeft: 0, railTop: 0, railW: 0, spacing: 0, gh: 0, stageLeft: 0, stageTop: 0, inset: 0, gap: 0 };
 	function measure() {
@@ -117,10 +199,12 @@ export function startRack(root: HTMLElement, options: RackOptions): RackEngine {
 	function setHover(i: number) {
 		if (i === hovered) return;
 		if (hovered >= 0) garments[hovered]?.el.classList.remove("on");
+		stopRackFrames();
 		hovered = i;
 		if (i >= 0) {
 			const g = garments[i];
 			g.el.classList.add("on");
+			playRackFrames(i);
 			g.vel *= 0.3;
 			const words = options.captions[i];
 			caption.replaceChildren();
@@ -299,6 +383,7 @@ export function startRack(root: HTMLElement, options: RackOptions): RackEngine {
 		tagState.vel += 0.05;
 		flipIfSold(380);
 		setHover(-1);
+		playHeroFrames(i);
 		busy = false;
 		options.onChange(i);
 		closeButton.focus({ preventScroll: true });
@@ -308,6 +393,9 @@ export function startRack(root: HTMLElement, options: RackOptions): RackEngine {
 		if (busy || !viewing || current === null) return;
 		busy = true;
 		const i = current;
+		stopHeroFrames();
+		const firstFrame = (options.frames?.[i] ?? [])[0];
+		if (firstFrame) hero.src = firstFrame;
 		const g = garments[i];
 		g.el.classList.add("on");
 		hovered = i;
@@ -341,6 +429,7 @@ export function startRack(root: HTMLElement, options: RackOptions): RackEngine {
 	async function swap(dir: 1 | -1) {
 		if (busy || current === null) return;
 		busy = true;
+		stopHeroFrames();
 		const next = (current + dir + garments.length) % garments.length;
 		if (!reduce) {
 			await pdpGarment.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-dir * 90}px) rotate(${-dir * 4}deg)`, opacity: 0 }], { duration: 260, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }).finished.catch(() => {});
@@ -354,6 +443,7 @@ export function startRack(root: HTMLElement, options: RackOptions): RackEngine {
 		}
 		tagState.vel += dir * 0.09;
 		flipIfSold(160);
+		playHeroFrames(next);
 		busy = false;
 		options.onChange(next);
 	}
@@ -447,6 +537,13 @@ export function startRack(root: HTMLElement, options: RackOptions): RackEngine {
 		const front = g.el.querySelector<HTMLImageElement>(".r-front");
 		if (front?.dataset.src && !front.getAttribute("src")) front.src = front.dataset.src;
 	}
+	// Frame pieces: warm every frame in the background, one piece at a time,
+	// so a first hover turns smoothly instead of waiting on the network.
+	garments.forEach((_g, i) => {
+		if ((options.frames?.[i] ?? []).length < 3) return;
+		const warm = window.setTimeout(() => preloadFrames(i), 1000 + i * 500);
+		cleanups.push(() => window.clearTimeout(warm));
+	});
 	void document.fonts?.ready.then(measure);
 	measure();
 	enter();
@@ -466,6 +563,8 @@ export function startRack(root: HTMLElement, options: RackOptions): RackEngine {
 		},
 		destroy: () => {
 			run(false);
+			stopRackFrames(false);
+			stopHeroFrames();
 			window.clearTimeout(flipTimer);
 			for (const timer of timers) window.clearTimeout(timer);
 			for (const undo of cleanups) undo();
