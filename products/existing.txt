@@ -1,0 +1,10 @@
+﻿10	prod_5qWDi9u2ye4sR	Pro Training Jacket	price=240.00	gallery=2	https://assets-2-prod.whop.com/public/uploads/2026-10-27/7a63d73f-d09d-47be-855b-a1edf80acc98/yh4booxs64fgup39sni4nd78t3l1
+20	prod_F7e1BnsqGoN9o	Ravenhawks Anthem Jacket	price=140.00	gallery=2	https://assets-2-prod.whop.com/public/uploads/2026-10-27/921faf46-e16c-4d18-bd6f-c02ab075c742/k8rc6insxo8v8u1b01lmtrnlyerf
+30	prod_nH0wJsWo6Abaa	Retro Fan Tee	price=	gallery=2	https://assets-2-prod.whop.com/public/uploads/2026-10-27/231cffe9-6f29-435a-84fc-569a3963434f/zaeqt9dldpf87mp780dm8yug2fha
+40	prod_enoBQcwzMvl2M	Vintage Terrace Jacket	price=165.00	gallery=2	https://assets-2-prod.whop.com/public/uploads/2026-10-27/e5ff5b76-abd3-4365-8091-a3caa69804c0/24t7a2ao1m81orp6ocmrwnv48vge
+50	prod_cY7a1We6cRvhk	Forest Green Track Top	price=85.00	gallery=2	https://assets-2-prod.whop.com/public/uploads/2026-10-27/2ffca076-c6c1-4179-9845-8426a9d14922/1gixvyn7h8h75itu25wzlgoyppuu
+60	prod_CwE86Itku8G8I	Classic Away Jersey	price=260.00	gallery=2	https://assets-2-prod.whop.com/public/uploads/2026-10-27/a7825538-1978-4808-bc55-826f88bd95a7/wdvi1ek4nzoeien1k3s7vepnjgj0
+70	prod_QEAVkjbsgWNXT	Retro Striped Club Jersey	price=120.00	gallery=2	https://assets-2-prod.whop.com/public/uploads/2026-10-27/c7084cb2-c4b3-4796-a3c8-895c069d1d7a/jtf7v0vnwao1hfsnxmryrdjk2rtu
+80	prod_hw1I2t5fsofwQ	Matchday Warm-Up Hoodie	price=95.00	gallery=2	https://assets-2-prod.whop.com/public/uploads/2026-10-27/c86ee4e2-3a49-4a86-92bf-3142838d22cd/qjgevl1iafn4jf06j79c0fmdsmv3
+90	prod_WFKhyNzL6Uy03	Retro Football Training Pants	price=145.00	gallery=2	https://assets-2-prod.whop.com/public/uploads/2026-10-27/037665ad-0e58-4a73-a5a4-4cd23e4e2dfe/tew6bsj5id58j0uasae7hdsvmfh2
+100	prod_lkzuz1gCTZ49P	Racing Stripe Football Jersey	price=175.00	gallery=1	https://assets-2-prod.whop.com/public/uploads/2026-12-11/d30aed89-414a-403c-8bed-32d4e3ad247a/image.png

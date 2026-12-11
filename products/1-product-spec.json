@@ -1,0 +1,20 @@
+{
+  "folder": "1",
+  "title": "Racing Stripe Football Jersey",
+  "headline": "Y2K, size M, condition 8/10",
+  "description": "A bold racing-stripe jersey with a retro football look. Stand out in the stands.",
+  "metadata": {
+    "era": "Y2K",
+    "condition": "8/10",
+    "size": "M",
+    "pit_to_pit": "21",
+    "length": "24",
+    "sort": "100",
+    "source_slug": "racing-stripe-football-jersey",
+    "options": "size",
+    "kind": "top",
+    "frames": "1"
+  },
+  "gallery_indices": [0, 91, 45],
+  "idempotency_key": "frames1-racing-stripe-v2"
+}

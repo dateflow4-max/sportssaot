@@ -1,0 +1,74 @@
+{
+  "id": "prod_5CfW3e7wAf28j",
+  "created_at": "2026-12-11T03:46:17.299Z",
+  "updated_at": "2026-12-11T03:46:17.299Z",
+  "title": "Racing Stripe Football Jersey",
+  "visibility": "visible",
+  "headline": "Y2K, size M, condition 8/10",
+  "description": "A bold racing-stripe jersey with a retro football look. Stand out in the stands.",
+  "verified": false,
+  "member_count": 0,
+  "route": "racing-stripe-football-jersey",
+  "published_reviews_count": 0,
+  "average_review_rating": 0,
+  "external_identifier": null,
+  "collect_shipping_address": true,
+  "weight": null,
+  "dimensions": null,
+  "metadata": {
+    "era": "Y2K",
+    "condition": "8/10",
+    "size": "M",
+    "pit_to_pit": "21",
+    "length": "24",
+    "sort": "100",
+    "source_slug": "racing-stripe-football-jersey",
+    "options": "size",
+    "kind": "top",
+    "frames": "1"
+  },
+  "labels": [],
+  "account": {
+    "id": "biz_jOMZezlkGHHFwv",
+    "route": "storkup-5978",
+    "title": "Victory Sports Hub"
+  },
+  "default_variant": null,
+  "variant_attributes": null,
+  "logo_url": null,
+  "experiences": [],
+  "custom_cta": null,
+  "custom_cta_url": null,
+  "custom_statement_descriptor": null,
+  "global_affiliate_percentage": 30,
+  "global_affiliate_status": "enabled",
+  "member_affiliate_percentage": 0,
+  "member_affiliate_status": "disabled",
+  "product_tax_code": null,
+  "tax_category": null,
+  "tax_category_set_by": null,
+  "owner_user": {
+    "id": "user_pMhgYzSSdoYqF",
+    "name": "date flow",
+    "username": "dateflow"
+  },
+  "marketplace_status": "not_available",
+  "variants": [],
+  "gallery_images": [
+    {
+      "id": "file_mF4eorr6QZqMt",
+      "url": "https://assets-2-prod.whop.com/public/uploads/2026-12-11/6cf2612b-e57a-49f0-bf7e-e62a31f188d2/image.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "id": "file_24z64RkIsWDtZ",
+      "url": "https://assets-2-prod.whop.com/public/uploads/2026-12-11/66104c7e-7457-443a-ac93-6427ee013738/image.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "id": "file_8hsRN9m5oieLt",
+      "url": "https://assets-2-prod.whop.com/public/uploads/2026-12-11/f8a66c87-e83a-4832-ac45-70a29e4fff12/image.webp",
+      "content_type": "image/webp"
+    }
+  ]
+}
